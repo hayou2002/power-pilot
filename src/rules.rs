@@ -398,6 +398,25 @@ mod tests {
     }
 
     #[test]
+    fn active_at_night_stays_balanced() {
+        let mut cfg = base_config();
+        cfg.rules.time_rules.push(config::TimeRule {
+            id: "night".to_string(),
+            label: "night".to_string(),
+            start: "23:00".to_string(),
+            end: "08:00".to_string(),
+            profile: "eco".to_string(),
+            enabled: true,
+        });
+        let mut st = state("balanced");
+        let night = Local.with_ymd_and_hms(2026, 1, 1, 23, 30, 0).unwrap();
+        let mut s = sample(10.0, true, 0);
+        s.now = night;
+        let decision = resolve(&cfg, &mut st, &s);
+        assert_eq!(decision.profile, "balanced");
+    }
+
+    #[test]
     fn same_day_window() {
         let day = Local.with_ymd_and_hms(2026, 1, 1, 12, 0, 0).unwrap();
         assert!(matches_time_rule("08:00", "18:00", day));
