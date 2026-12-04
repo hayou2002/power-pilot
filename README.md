@@ -1,8 +1,11 @@
-# 电源管家 PowerPilot 0.3.2
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%"
+       alt="PowerPilot 电源管家：白天顺滑，夜间待机，保持 Codex 后台任务">
+</p>
 
-给 Windows 笔记本用的电源方案管家：白天操作时用默认均衡保持顺滑，夜间空闲时自动进入「待机」降低功耗和风扇声，同时保持 Codex 和 Codex Host 正常运行。
-
-界面方向：A · 冷静控制台（浅色内容区 + 深色侧栏）。窗口默认 880×630，紧凑尺寸，不需要全屏。
+<p align="center">
+  Windows 笔记本电源管家 · 待机 / 均衡 / 高性能 · 保持 Codex 与 Codex Host 运行
+</p>
 
 ## 现在能做什么
 
