@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "app": {
+    "name": "PowerPilot",
+    "displayName": "电源管家",
+    "version": "0.3.2"
+  },
+  "machine": {
+    "cpu": "",
+    "cores": 0,
+    "threads": 0,
+    "baseMhz": 0,
+    "gpu": "",
+    "ramGb": 0,
+    "model": "",
+    "vendor": "",
+    "hasBattery": false,
+    "windows": ""
+  },
+  "settings": {
+    "auto": true,
+    "bias": "quiet",
+    "keepAwake": true,
+    "preventSleep": true,
+    "applyOnStart": true,
+    "startMinimized": true,
+    "sampleSeconds": 3,
+    "minDwellSeconds": 15,
+    "promoteSamples": 1,
+    "demoteSamples": 3,
+    "highCpu": 55,
+    "lowCpu": 18,
+    "idleMinutesForEco": 8
+  },
+  "profiles": {
+    "eco": {
+      "label": "待机",
+      "goal": "节能",
+      "planName": "PowerPilot Eco",
+      "guid": "",
+      "maxStateAc": 45,
+      "maxStateDc": 40,
+      "minStateAc": 5,
+      "minStateDc": 5,
+      "boostModeAc": 0,
+      "boostModeDc": 0,
+      "eppAc": 95,
+      "eppDc": 98,
+      "coolingAc": 0,
+      "coolingDc": 0,
+      "description": "夜间睡觉或长时间不操作时使用；风扇最安静，低功耗运行。"
+    },
+    "balanced": {
+      "label": "均衡",
+      "goal": "均衡",
+      "planName": "PowerPilot Balanced",
+      "guid": "",
+      "maxStateAc": 100,
+      "maxStateDc": 100,
+      "minStateAc": 5,
+      "minStateDc": 5,
+      "boostModeAc": 1,
+      "boostModeDc": 1,
+      "eppAc": 50,
+      "eppDc": 50,
+      "coolingAc": 1,
+      "coolingDc": 0,
+      "description": "Windows 默认均衡：不限制 CPU，睿频开启；操作时保持顺滑。"
+    },
+    "performance": {
+      "label": "高性能（暂不使用）",
+      "goal": "高性能",
+      "planName": "PowerPilot Performance",
+      "guid": "",
+      "maxStateAc": 100,
+      "maxStateDc": 100,
+      "minStateAc": 5,
+      "minStateDc": 5,
+      "boostModeAc": 3,
+      "boostModeDc": 2,
+      "eppAc": 0,
+      "eppDc": 30,
+      "coolingAc": 1,
+      "coolingDc": 1,
+      "description": "暂时不用；需要满载时再手动切换。"
+    }
+  },
+  "rules": {
+    "timeRules": [
+      {
+        "id": "night",
+        "label": "夜间待机",
+        "start": "23:00",
+        "end": "08:00",
+        "profile": "eco",
+        "enabled": true
+      }
+    ],
+    "processRules": []
+  },
+  "state": {
+    "activeProfile": "balanced",
+    "lastReason": "startup",
+    "lastAppliedAt": null,
+    "lastChangeAt": null,
+    "manualLockUntil": null,
+    "lockedProfile": null,
+    "pausedUntil": null,
+    "promoteCount": 0,
+    "demoteCount": 0,
+    "ewma": null
+  }
+}

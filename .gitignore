@@ -1,0 +1,10 @@
+/target/
+/outputs/
+/work/
+/design/
+/prototype-ps/
+/packaging/
+/plans/
+*.log
+*.tmp
+.DS_Store
